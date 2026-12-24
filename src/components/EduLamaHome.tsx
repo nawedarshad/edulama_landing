@@ -6,654 +6,414 @@ import {
   ArrowRight,
   ArrowUpRight,
   Award,
-  BarChart2,
-  Bot,
-  Briefcase,
-  Calendar,
+  CheckCircle2,
   ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  Clock,
-  Code2,
-  FileBarChart2,
-  GraduationCap,
-  Image as ImageIcon,
-  Layers,
+  Compass,
+  ExternalLink,
   Mail,
-  Monitor,
-  Play,
-  RefreshCw,
   ShieldCheck,
   Sparkles,
   Terminal,
-  TrendingUp,
-  Users,
-  Video,
-  type LucideIcon,
 } from 'lucide-react';
-import AuroraBackground from './reactbits/AuroraBackground';
-import ParticlesBackground from './reactbits/ParticlesBackground';
-import SpotlightCard from './reactbits/SpotlightCard';
-
-interface LearnCard {
-  icon: LucideIcon;
-  title: string;
-  desc: string;
-}
-
-interface CarouselTrack {
-  tag: string;
-  headline: string;
-  title: string;
-  desc: string;
-}
-
-interface HomeAudienceItem {
-  icon: LucideIcon;
-  title: string;
-  desc: string;
-}
-
-interface HomeFaqItem {
-  q: string;
-  a: string;
-}
-
-const LEARN_CARDS: LearnCard[] = [
-  {
-    icon: Bot,
-    title: 'Build AI workflows',
-    desc: 'Deploy a digital assistant that handles repetitive client work.',
-  },
-  {
-    icon: RefreshCw,
-    title: 'Automate business ops',
-    desc: 'Connect everyday apps into no-code workflows businesses pay for.',
-  },
-  {
-    icon: Terminal,
-    title: 'Prompt engineering',
-    desc: 'Get expert-level client output with frameworks, not guesswork.',
-  },
-  {
-    icon: BarChart2,
-    title: 'Analyze data & research',
-    desc: 'Turn raw briefs into competitor audits & insights in plain English.',
-  },
-  {
-    icon: Monitor,
-    title: 'Create pitch decks fast',
-    desc: 'Turn a prompt into a polished, client-ready presentation deck.',
-  },
-  {
-    icon: Code2,
-    title: 'Package AI services',
-    desc: 'Structure clear freelance scopes & retainers—without writing code.',
-  },
-  {
-    icon: ImageIcon,
-    title: 'Generate ad creatives',
-    desc: 'Create professional brand visuals & social assets from plain prompts.',
-  },
-  {
-    icon: TrendingUp,
-    title: 'Land your first client',
-    desc: 'LinkedIn outreach workflows & lean proof-of-work portfolio setup.',
-  },
-];
-
-const LIVE_TOOLS_CHIPS: string[] = ['ChatGPT', 'Claude', 'Make', 'Gamma', 'Canva AI'];
-
-const CAROUSEL_TRACKS: CarouselTrack[] = [
-  {
-    tag: 'FREELANCE TRACK 01',
-    headline: '“AUTOMATE CLIENT WORKFLOWS”',
-    title: 'No-Code AI Automation',
-    desc: 'Build automated lead capture, CRM updates & WhatsApp follow-ups for small businesses.',
-  },
-  {
-    tag: 'FREELANCE TRACK 02',
-    headline: '“DELIVER CLIENT COPY 5X FASTER”',
-    title: 'AI Content & Script Systems',
-    desc: 'Package ad copy, reels scripts, and newsletters into repeatable monthly retainers.',
-  },
-  {
-    tag: 'FREELANCE TRACK 03',
-    headline: '“PITCH DECKS IN MINUTES”',
-    title: 'Presentations & Lead Research',
-    desc: 'Turn rough client briefs into polished sales decks and competitor audits using AI.',
-  },
-];
-
-const HOME_AUDIENCE: HomeAudienceItem[] = [
-  {
-    icon: Briefcase,
-    title: 'Working Professionals',
-    desc: 'Automate repetitive tasks, sharpen your career edge, and build a parallel AI skillset.',
-  },
-  {
-    icon: Sparkles,
-    title: 'Freelancers & Creators',
-    desc: 'Deliver content, pitch decks, and automation retainers faster for global & Indian clients.',
-  },
-  {
-    icon: GraduationCap,
-    title: 'Students & Graduates',
-    desc: 'Build practical proof-of-work projects and freelance skills before entering the job market.',
-  },
-  {
-    icon: Users,
-    title: 'Business Owners',
-    desc: 'Streamline lead research, customer follow-ups, and operations with no-code AI workflows.',
-  },
-];
-
-const HOME_FAQS: HomeFaqItem[] = [
-  {
-    q: 'What is EduLama?',
-    a: 'EduLama is a practical AI skills and freelancing education platform. We focus on real-world, no-code AI execution—helping professionals, students, and freelancers turn AI tools into marketable skills and side-income opportunities.',
-  },
-  {
-    q: 'Where should I start as a beginner?',
-    a: 'Start with our flagship 90-minute Live AI Freelancing & Automation Workshop (₹9 + applicable GST). It gives you a live practical demonstration, a clear overview of freelance services, and a roadmap for what to learn next.',
-  },
-  {
-    q: 'Do I need coding or technical experience?',
-    a: 'No. Every EduLama workshop and workflow is designed for non-technical learners. You do not need to be a programmer or data scientist to build and offer AI-assisted services.',
-  },
-  {
-    q: 'Does EduLama guarantee jobs or freelance income?',
-    a: 'No. We never fabricate earnings screenshots or guarantee income. Clients, execution quality, consistency, and market demand determine your results. Our commitment is transparent, practical training.',
-  },
-];
+import {
+  HOME_FAQS,
+  INSTITUTIONAL_BENCHMARKS,
+  LEARNING_TIERS,
+} from '../data/homeData';
+import WorkflowSimulator from './home/WorkflowSimulator';
+import TrackExplorer from './home/TrackExplorer';
 
 export default function EduLamaHome() {
   const [openFaq, setOpenFaq] = useState<number>(0);
-  const [activeSlide, setActiveSlide] = useState<number>(1);
-
-  const prevSlide = () =>
-    setActiveSlide((prev) => (prev - 1 + CAROUSEL_TRACKS.length) % CAROUSEL_TRACKS.length);
-  const nextSlide = () =>
-    setActiveSlide((prev) => (prev + 1) % CAROUSEL_TRACKS.length);
 
   return (
-    <div className="home-blue-theme">
-      {/* Dark Brand Navbar matching screenshot */}
-      <header className="home-navbar">
-        <div className="container navbar-inner">
-          <Link href="/" className="home-brand" aria-label="EduLama Home">
-            <span className="home-brand-edu">edu</span>
-            <span className="home-brand-lama">LAMA</span>
+    <div className="min-h-screen bg-[#07080a] text-zinc-100 pb-0">
+      {/* Precision Glassmorphic Header */}
+      <header className="sticky top-0 z-50 border-b border-white/[0.08] bg-[#07080a]/80 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+          <Link href="/" className="flex items-center gap-2.5" aria-label="EduLama Home">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-amber-400 to-orange-600 font-display text-xs font-bold tracking-tight text-zinc-950 shadow-sm">
+              EL
+            </span>
+            <span className="font-display text-lg font-bold tracking-tight text-white">
+              edu<span className="text-amber-400">LAMA</span>
+            </span>
           </Link>
 
-          <div className="home-nav-right">
-            <nav className="nav-links" aria-label="Homepage sections">
-              <Link href="/bsiai-workshop">Workshop</Link>
-              <a href="#programs">Programs</a>
-              <a href="#who-for">Who It&apos;s For</a>
-              <a href="#about">About</a>
-            </nav>
+          <nav
+            className="hidden items-center gap-7 text-sm font-medium text-zinc-400 md:flex"
+            aria-label="Primary navigation"
+          >
+            <a href="#workflows" className="transition hover:text-white">
+              Workflows
+            </a>
+            <a href="#curriculum" className="transition hover:text-white">
+              Curriculum
+            </a>
+            <a href="#programs" className="transition hover:text-white">
+              Programs
+            </a>
+            <a href="#standards" className="transition hover:text-white">
+              Standards
+            </a>
+            <a href="#faq" className="transition hover:text-white">
+              FAQ
+            </a>
+          </nav>
 
-            <Link href="/bsiai-workshop" className="home-blue-btn">
-              Reserve my Seat
-              <ArrowRight size={15} />
+          <div className="flex items-center gap-3">
+            <Link
+              href="/bsiai"
+              className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200"
+            >
+              <span>Live Workshop · ₹9</span>
+              <ArrowRight size={14} />
             </Link>
           </div>
         </div>
       </header>
 
       <main>
-        {/* 1. Be10X-Style Midnight Hero with ReactBits Aurora Background */}
-        <section className="home-hero-be10x">
-          <AuroraBackground />
-          <div className="home-hero-dots" aria-hidden="true" />
-          <div className="container home-hero-container">
-            <div className="home-hero-grid">
-              <div className="home-hero-copy">
-                <h1 className="home-hero-title">
-                  <span className="home-title-top">Transforming</span>
-                  <span className="home-title-blue">1 billion+</span>
-                  <span className="home-title-mid">
-                    working professionals by
-                    <br />
-                    making them <span className="home-title-accent">AI-powered</span>
-                  </span>
-                </h1>
+        {/* 1. Flagship Hero + Interactive AI Workflow Workbench */}
+        <section id="workflows" className="relative overflow-hidden pt-16 pb-20 sm:pt-24 sm:pb-28">
+          <div className="pointer-events-none absolute inset-0 bg-arch-grid opacity-60" />
+          <div
+            className="pointer-events-none absolute -top-40 left-1/2 h-[480px] w-[780px] -translate-x-1/2 rounded-full opacity-25 blur-[130px]"
+            style={{
+              background:
+                'radial-gradient(circle, rgba(245,158,11,0.55) 0%, rgba(59,130,246,0.22) 55%, transparent 100%)',
+            }}
+          />
 
-                <p className="home-hero-sub">
-                  Practical AI upskilling &amp; freelancing for Everyone
-                </p>
-
-                <Link href="/bsiai-workshop" className="home-pill-cta">
-                  <span>Reserve my seat</span>
-                  <span className="home-pill-circle">
-                    <ArrowUpRight size={15} />
-                  </span>
-                </Link>
+          <div className="relative mx-auto max-w-6xl px-6">
+            <div className="mx-auto max-w-3xl text-center">
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-widest text-zinc-300">
+                <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                <span>Applied AI School · Next Live Cohort Open</span>
               </div>
 
-              <div className="home-hero-media-col">
-                <Link href="/bsiai-workshop" className="home-video-card">
-                  <div className="home-video-top">
-                    <span className="home-video-series">
-                      EDULAMA <em>LIVE</em>
-                    </span>
-                  </div>
-
-                  <div className="home-video-center">
-                    <div className="home-video-avatars">
-                      <span className="home-avatar-badge">AI Workflows</span>
-                      <span className="home-avatar-badge">No-Code</span>
-                      <span className="home-avatar-badge">Freelancing</span>
-                    </div>
-                    <div className="home-video-brand">
-                      <span className="home-brand-edu">edu</span>
-                      <span className="home-brand-lama">LAMA</span>
-                    </div>
-                  </div>
-
-                  <div className="home-video-bottom">
-                    <span>Explore the ₹9 Live Workshop</span>
-                    <span className="home-play-circle">
-                      <Play size={14} fill="currentColor" />
-                    </span>
-                  </div>
-                </Link>
-
-                <div className="home-stats-3col">
-                  <div className="home-stat-cell">
-                    <strong>90 Mins</strong>
-                    <span>Live Practical Workshop</span>
-                  </div>
-                  <div className="home-stat-cell">
-                    <strong>₹9 + GST</strong>
-                    <span>Introductory Registration</span>
-                  </div>
-                  <div className="home-stat-cell">
-                    <strong>Zero Code</strong>
-                    <span>Beginner-Friendly Format</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 2. Below Hero: Our Impact / Focus Bento + Interactive 3-Card Carousel (Light Section) */}
-        <section className="section theme-light impact-light-section">
-          <div className="container">
-            <div className="impact-header-row">
-              <span className="impact-kicker">— OUR FOCUS</span>
-              <p className="impact-header-sub">
-                Practical workflows, credible research &amp; real-world execution
+              <h1 className="mt-6 font-display text-4xl font-bold tracking-tight text-white sm:text-6xl sm:leading-[1.08]">
+                Master the AI Economy.
                 <br />
-                that build an AI-powered career.
-              </p>
-            </div>
+                <span className="bg-gradient-to-r from-amber-300 via-orange-400 to-amber-200 bg-clip-text text-transparent">
+                  Build Real Leverage.
+                </span>
+              </h1>
 
-            <div className="impact-bento-grid">
-              {/* Left Large Feature Card */}
-              <Link href="/bsiai-workshop" className="impact-main-card">
-                <div className="impact-main-visual">
-                  <div className="impact-visual-badge">EDULAMA · INDIA</div>
-                  <div className="impact-visual-text">
-                    Practical AI &amp; Freelancing Adoption
-                  </div>
-                </div>
-                <div className="impact-tag">LIVE METHODOLOGY</div>
-                <h3 className="impact-main-title">
-                  Hands-on AI adoption for India&apos;s workforce
-                </h3>
-                <p className="impact-main-desc">
-                  Advancing practical AI workflows, automation, and side-income skills at scale—without coding.
-                </p>
-                <span className="impact-underline" />
-              </Link>
-
-              {/* Right 2 Stacked Cards */}
-              <div className="impact-side-stack">
-                <Link href="/bsiai-workshop#research" className="impact-side-card">
-                  <div className="impact-side-thumb">
-                    <FileBarChart2 size={26} color="#2563eb" />
-                  </div>
-                  <div>
-                    <div className="impact-tag">CREDIBLE RESEARCH</div>
-                    <h4 className="impact-side-title">
-                      WEF, ILO &amp; NITI Aayog aligned curriculum
-                    </h4>
-                    <p className="impact-side-desc">
-                      Grounded in 2025 workforce transformation reports, not hype.
-                    </p>
-                  </div>
-                </Link>
-
-                <Link href="/bsiai-workshop#curriculum" className="impact-side-card">
-                  <div className="impact-side-thumb impact-thumb-dark">
-                    <span className="impact-thumb-score">90 Min</span>
-                    <span className="impact-thumb-sub">Live Demo</span>
-                  </div>
-                  <div>
-                    <div className="impact-tag">WORKSHOP FORMAT</div>
-                    <h4 className="impact-side-title">
-                      Live practical deliverable demonstration
-                    </h4>
-                    <p className="impact-side-desc">
-                      Watch a real client deliverable get built &amp; packaged live.
-                    </p>
-                  </div>
-                </Link>
-              </div>
-            </div>
-
-            <div className="impact-divider" />
-
-            {/* Bottom Carousel Block matching screenshot */}
-            <div className="outcomes-carousel-block">
-              <h2 className="outcomes-heading">
-                From <span className="text-blue">stuck</span> to{' '}
-                <span className="text-blue">skilled.</span>
-                <br />
-                From observer to <span className="text-blue">earner.</span>
-              </h2>
-              <p className="outcomes-sub">
-                Practical AI freelance tracks you can explore in our ₹9 live workshop.
+              <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
+                Hands-on AI workflows, no-code automation systems, and client-ready execution—taught
+                live by practitioners, without slide-deck fluff or coding prerequisites.
               </p>
 
-              <div className="carousel-stage">
-                {CAROUSEL_TRACKS.map((track, idx) => {
-                  const isCenter = idx === activeSlide;
-                  return (
-                    <div
-                      key={track.title}
-                      className={`carousel-card ${isCenter ? 'is-center' : 'is-side'}`}
-                      onClick={() => setActiveSlide(idx)}
-                      role="button"
-                      tabIndex={0}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' || e.key === ' ') setActiveSlide(idx);
-                      }}
-                    >
-                      <div className="carousel-thumb">
-                        <span className="carousel-thumb-brand">eduLAMA</span>
-                        <div className="carousel-thumb-quote">{track.headline}</div>
-                        <span className="carousel-thumb-play">
-                          <Play size={13} fill="currentColor" />
-                        </span>
-                      </div>
-                      <div className="carousel-body">
-                        <div className="carousel-meta">{track.tag}</div>
-                        <h4>{track.title}</h4>
-                        <p>{track.desc}</p>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              <div className="carousel-controls">
-                <button
-                  type="button"
-                  className="carousel-arrow"
-                  onClick={prevSlide}
-                  aria-label="Previous track"
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <Link
+                  href="/bsiai"
+                  className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-amber-400 to-orange-500 px-6 py-3.5 text-sm font-semibold text-zinc-950 shadow-[0_12px_32px_-8px_rgba(245,158,11,0.55)] transition hover:brightness-105"
                 >
-                  <ChevronLeft size={16} />
-                </button>
-                <div className="carousel-dots">
-                  {CAROUSEL_TRACKS.map((t, i) => (
-                    <button
-                      key={t.title}
-                      type="button"
-                      className={`carousel-dot ${i === activeSlide ? 'active' : ''}`}
-                      onClick={() => setActiveSlide(i)}
-                      aria-label={`Select ${t.title}`}
-                    />
-                  ))}
-                </div>
-                <button
-                  type="button"
-                  className="carousel-arrow"
-                  onClick={nextSlide}
-                  aria-label="Next track"
-                >
-                  <ChevronRight size={16} />
-                </button>
-              </div>
-
-              <div className="outcomes-cta-pair">
-                <Link href="/bsiai-workshop" className="outcomes-btn-solid">
-                  Join ₹9 live workshop
-                  <ArrowRight size={15} />
+                  <span>Explore BSIAI Live Workshop · ₹9</span>
+                  <ArrowUpRight size={16} />
                 </Link>
-                <a href="#programs" className="outcomes-btn-outline">
-                  Explore programs
+
+                <a
+                  href="#curriculum"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-6 py-3.5 text-sm font-medium text-zinc-200 transition hover:border-white/30 hover:bg-white/[0.07]"
+                >
+                  <span>Explore Curriculum</span>
                   <ArrowRight size={15} />
                 </a>
               </div>
             </div>
-          </div>
-        </section>
 
-        {/* 3. Be10X-Style Dark 4x2 Workshop Bento Section with ReactBits Particles & Spotlight Cards */}
-        <section id="programs" className="home-workshop-dark">
-          <ParticlesBackground />
-          <div className="container" style={{ position: 'relative', zIndex: 2 }}>
-            <div className="home-ws-head">
-              <div className="home-ws-kicker">START HERE · LIVE UPCOMING BATCH</div>
-              <h2 className="home-ws-title">
-                The AI Freelancing Workshop.
-                <br />
-                90 minutes that <span className="text-blue-bright">change how you earn.</span>
-              </h2>
-              <p className="home-ws-sub">
-                No technical background needed — just show up and leave with practical AI
-                workflows &amp; freelance deliverables you can use right away.
-              </p>
-            </div>
-
-            <div className="home-ws-panel">
-              <div className="home-ws-panel-top">
-                <div>
-                  <h3 className="home-ws-panel-title">What you&apos;ll learn</h3>
-                  <p className="home-ws-panel-desc">
-                    Not theory. Live demos and hands-on builds, covering the exact workflows
-                    freelancers and AI professionals use every day.
-                  </p>
-
-                  <div className="home-ws-meta-grid">
-                    <span>
-                      <Calendar size={14} color="#60a5fa" /> Upcoming Batch · 7:30 PM IST
-                    </span>
-                    <span>
-                      <Clock size={14} color="#60a5fa" /> 90 mins, fully live
-                    </span>
-                    <span>
-                      <Award size={14} color="#60a5fa" /> EduLama certificate
-                    </span>
-                    <span>
-                      <Video size={14} color="#60a5fa" /> Live practical demo included
-                    </span>
-                  </div>
-                </div>
-
-                <div className="home-ws-price-box">
-                  <div className="home-ws-strike">₹499</div>
-                  <div className="home-ws-price">₹9</div>
-                  <div className="home-ws-price-note">ONE-TIME · CERTIFICATE INCLUDED</div>
-                </div>
-              </div>
-
-              <div className="home-ws-grid-4x2">
-                {LEARN_CARDS.map((card) => {
-                  const Icon = card.icon;
-                  return (
-                    <SpotlightCard key={card.title} className="home-ws-card">
-                      <Icon size={18} className="home-ws-card-icon" />
-                      <h4>{card.title}</h4>
-                      <p>{card.desc}</p>
-                    </SpotlightCard>
-                  );
-                })}
-              </div>
-
-              <div className="home-ws-tools-row">
-                <div className="home-ws-tools-label">TOOLS COVERED LIVE</div>
-                <div className="home-ws-tools-chips">
-                  {LIVE_TOOLS_CHIPS.map((tool) => (
-                    <span key={tool} className="home-ws-tool-pill">
-                      {tool}
-                    </span>
-                  ))}
-                  <span className="home-ws-tool-pill muted">and many more tools</span>
-                </div>
-              </div>
-
-              <div className="home-ws-cta-wrap">
-                <Link href="/bsiai-workshop" className="home-ws-blue-cta">
-                  Join Workshop for ₹9
-                  <ArrowRight size={16} />
-                </Link>
-              </div>
-            </div>
-
-            <div className="home-ws-about-strip">
-              <h4>About the AI Freelancing Workshop</h4>
-              <p>
-                A 90-minute live AI workshop online for beginners, freelancers, and working
-                professionals. No technical background is needed. You practise prompt engineering,
-                no-code automation, client pitch decks, and service packaging with tools like
-                ChatGPT, Claude, Make, and Gamma—and leave with an EduLama certificate.
-              </p>
-              <Link href="/bsiai-workshop" className="home-ws-about-link">
-                See what you&apos;ll learn in the workshop →
-              </Link>
+            {/* Interactive Product-Grade Workbench */}
+            <div className="mt-14 sm:mt-16">
+              <WorkflowSimulator />
             </div>
           </div>
         </section>
 
-        {/* 4. Who EduLama Is Built For (Light Section) */}
-        <section id="who-for" className="section theme-light">
-          <div className="container">
-            <div className="kicker">
-              <span className="kicker-line" />
-              WHO IT&apos;S FOR
+        {/* 2. Institutional Research & Macroeconomic Grounding */}
+        <section className="border-y border-white/[0.08] bg-[#0b0d11] py-16">
+          <div className="mx-auto max-w-6xl px-6">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <div className="font-mono text-[11px] uppercase tracking-widest text-amber-400">
+                  MACROECONOMIC REALITY
+                </div>
+                <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                  Grounded in Global Workforce Research
+                </h2>
+              </div>
+              <p className="max-w-md text-sm text-zinc-400">
+                Every EduLama track maps directly to verified 2025–2030 workforce shifts—never
+                fabricated hype.
+              </p>
             </div>
-            <h2 className="section-title">Built for Non-Technical Action-Takers</h2>
-            <p className="section-lead">
-              Whether you want to freelance on the side, automate business tasks, or stay ahead in
-              your current career, EduLama focuses on applied execution.
-            </p>
 
-            <div className="pillars-grid">
-              {HOME_AUDIENCE.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <div key={item.title} className="pillar-card">
-                    <div className="pillar-icon">
-                      <Icon size={20} />
+            <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {INSTITUTIONAL_BENCHMARKS.map((item) => (
+                <a
+                  key={item.id}
+                  href={item.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5 transition hover:border-white/20 hover:bg-white/[0.04]"
+                >
+                  <div>
+                    <div className="flex items-center justify-between text-xs font-medium text-zinc-400">
+                      <span>{item.org}</span>
+                      <ExternalLink
+                        size={13}
+                        className="text-zinc-500 transition group-hover:text-amber-400"
+                      />
                     </div>
-                    <h3>{item.title}</h3>
-                    <p>{item.desc}</p>
+                    <div className="mt-4 font-display text-4xl font-bold tracking-tight text-white">
+                      {item.metric}
+                    </div>
+                    <p className="mt-2.5 text-xs leading-relaxed text-zinc-400">{item.summary}</p>
                   </div>
-                );
-              })}
+                  <div className="mt-4 border-t border-white/[0.06] pt-3 font-mono text-[11px] text-zinc-500 group-hover:text-zinc-300">
+                    {item.report}
+                  </div>
+                </a>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* 5. About EduLama (Dark Section) */}
-        <section id="about" className="section theme-dark">
-          <div className="container">
-            <div className="about-grid">
-              <div>
-                <div className="kicker">
-                  <span className="kicker-line" />
-                  ABOUT EDULAMA
-                </div>
-                <h2 className="section-title">Practical AI Education Built on Trust</h2>
-                <p className="section-lead">
-                  Most AI courses sell hype, overnight riches, or complex code you never use.
-                  EduLama was built around a simpler principle: teach real workflows live, show
-                  honest expectations, and let results speak.
-                </p>
+        {/* 3. Interactive Applied Curriculum & Leverage Estimator */}
+        <section id="curriculum" className="relative py-20 sm:py-28">
+          <div className="mx-auto max-w-6xl px-6">
+            <div className="max-w-2xl">
+              <div className="font-mono text-[11px] uppercase tracking-widest text-amber-400">
+                APPLIED ARCHITECTURE
               </div>
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                Four Core Tracks. Zero Abstract Theory.
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-zinc-400">
+                Inspect each execution track below and estimate how many hours per week you can
+                reclaim with structured AI systems.
+              </p>
+            </div>
 
-              <div className="about-card">
-                <div className="about-item">
-                  <Layers size={20} color="#3b82f6" />
-                  <div>
-                    <h4>Live Practical Demonstrations</h4>
-                    <p>Every workshop includes a real, end-to-end deliverable built live on screen.</p>
-                  </div>
-                </div>
-                <div className="about-item">
-                  <ShieldCheck size={20} color="#10b981" />
-                  <div>
-                    <h4>Zero Fabricated Claims</h4>
-                    <p>No fake income screenshots, no artificial countdown pressure, and clear terms.</p>
-                  </div>
-                </div>
-              </div>
+            <div className="mt-12">
+              <TrackExplorer />
             </div>
           </div>
         </section>
 
-        {/* 6. Homepage FAQs (Light Section) */}
-        <section id="home-faq" className="section theme-light">
-          <div className="container">
-            <div className="faq-layout">
-              <div>
-                <div className="kicker">
-                  <span className="kicker-line" />
-                  FREQUENTLY ASKED QUESTIONS
-                </div>
-                <h2 className="section-title">Questions About EduLama</h2>
-                <p className="section-lead">
-                  Have questions before joining? Reach out anytime or start with our ₹9 live
-                  workshop.
-                </p>
+        {/* 4. Crisp Light Editorial Section: 3-Tier Learning Progression */}
+        <section id="programs" className="relative bg-zinc-50 py-20 text-zinc-900 sm:py-28">
+          <div className="pointer-events-none absolute inset-0 bg-arch-grid-light opacity-70" />
+          <div className="relative mx-auto max-w-6xl px-6">
+            <div className="max-w-2xl">
+              <div className="font-mono text-[11px] font-semibold uppercase tracking-widest text-orange-600">
+                LEARNING PROGRESSION
+              </div>
+              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-zinc-950 sm:text-4xl">
+                Start With a 90-Minute Live Build. Scale at Your Pace.
+              </h2>
+              <p className="mt-3 text-base leading-relaxed text-zinc-600">
+                Evaluate our methodology live before committing to deeper cohorts. Every tier is
+                built around real deliverables.
+              </p>
+            </div>
 
-                <div className="faq-support-box">
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      fontWeight: 600,
-                      color: 'var(--ink-primary)',
-                    }}
+            <div className="mt-12 grid gap-6 lg:grid-cols-3">
+              {LEARNING_TIERS.map((tier) => (
+                <div
+                  key={tier.name}
+                  className={`flex flex-col justify-between rounded-2xl border p-7 transition ${
+                    tier.featured
+                      ? 'border-zinc-950 bg-zinc-950 text-white shadow-[0_24px_60px_-15px_rgba(0,0,0,0.3)]'
+                      : 'border-zinc-200 bg-white text-zinc-900 shadow-sm'
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`font-mono text-[11px] font-semibold uppercase tracking-wider ${
+                          tier.featured ? 'text-amber-400' : 'text-orange-600'
+                        }`}
+                      >
+                        {tier.tier}
+                      </span>
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 font-mono text-[10px] font-semibold ${
+                          tier.featured
+                            ? 'bg-amber-400/15 text-amber-300'
+                            : 'bg-zinc-100 text-zinc-600'
+                        }`}
+                      >
+                        {tier.badge}
+                      </span>
+                    </div>
+
+                    <h3 className="mt-4 font-display text-2xl font-bold tracking-tight">
+                      {tier.name}
+                    </h3>
+                    <div
+                      className={`mt-1 text-xs font-medium ${
+                        tier.featured ? 'text-zinc-400' : 'text-zinc-500'
+                      }`}
+                    >
+                      {tier.format}
+                    </div>
+
+                    <div className="mt-5 font-display text-3xl font-bold tracking-tight">
+                      {tier.pricing}
+                    </div>
+
+                    <p
+                      className={`mt-3 text-sm leading-relaxed ${
+                        tier.featured ? 'text-zinc-300' : 'text-zinc-600'
+                      }`}
+                    >
+                      {tier.summary}
+                    </p>
+
+                    <ul className="mt-6 space-y-2.5 border-t border-current/10 pt-5">
+                      {tier.includes.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5 text-sm">
+                          <CheckCircle2
+                            size={16}
+                            className={`mt-0.5 shrink-0 ${
+                              tier.featured ? 'text-emerald-400' : 'text-emerald-600'
+                            }`}
+                          />
+                          <span className={tier.featured ? 'text-zinc-200' : 'text-zinc-700'}>
+                            {item}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <Link
+                    href={tier.href}
+                    className={`mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition ${
+                      tier.featured
+                        ? 'bg-gradient-to-r from-amber-400 to-orange-500 text-zinc-950 hover:brightness-105'
+                        : 'border border-zinc-300 bg-zinc-50 text-zinc-900 hover:bg-zinc-100'
+                    }`}
                   >
-                    <Mail size={15} color="#2563eb" />
-                    <span>support@edulama.in</span>
-                  </div>
-                  <Link href="/bsiai-workshop" className="research-link">
-                    Go to ₹9 Workshop Registration →
+                    <span>{tier.ctaLabel}</span>
+                    <ArrowRight size={15} />
                   </Link>
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* 5. EduLama Standards & Trust Architecture */}
+        <section id="standards" className="border-t border-white/[0.08] bg-[#07080a] py-20 sm:py-28">
+          <div className="mx-auto max-w-6xl px-6">
+            <div className="grid gap-10 lg:grid-cols-12 lg:items-center">
+              <div className="lg:col-span-5">
+                <div className="font-mono text-[11px] uppercase tracking-widest text-amber-400">
+                  OUR OPERATING PRINCIPLES
+                </div>
+                <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
+                  Built on Execution, Not Hype.
+                </h2>
+                <p className="mt-4 text-base leading-relaxed text-zinc-400">
+                  The AI education space is noisy. EduLama sets a higher bar: transparent
+                  expectations, live tool execution, and zero fabricated claims.
+                </p>
               </div>
 
-              <div className="faq-list">
+              <div className="grid gap-4 sm:grid-cols-3 lg:col-span-7">
+                <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6">
+                  <Terminal size={20} className="text-amber-400" />
+                  <h3 className="mt-4 font-display text-base font-semibold text-white">
+                    Live Builds Over Slides
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+                    Every workshop includes a 25-minute unscripted build of a real client
+                    deliverable.
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6">
+                  <ShieldCheck size={20} className="text-emerald-400" />
+                  <h3 className="mt-4 font-display text-base font-semibold text-white">
+                    Zero Income Guarantees
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+                    No fake payout screenshots or countdown timers. Execution and market fit drive
+                    results.
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-6">
+                  <Award size={20} className="text-sky-400" />
+                  <h3 className="mt-4 font-display text-base font-semibold text-white">
+                    Verified Credentials
+                  </h3>
+                  <p className="mt-2 text-xs leading-relaxed text-zinc-400">
+                    Earn an EduLama completion certificate backed by tangible workflow artifacts.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 6. FAQ Accordion */}
+        <section id="faq" className="border-t border-white/[0.08] bg-[#0b0d11] py-20 sm:py-24">
+          <div className="mx-auto max-w-6xl px-6">
+            <div className="grid gap-12 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <div className="font-mono text-[11px] uppercase tracking-widest text-amber-400">
+                  FREQUENTLY ASKED
+                </div>
+                <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white">
+                  Clarity Before You Join
+                </h2>
+                <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+                  Direct answers about prerequisites, curriculum depth, and our refund policy.
+                </p>
+
+                <div className="mt-6 rounded-2xl border border-white/[0.08] bg-white/[0.02] p-5">
+                  <div className="flex items-center gap-2 text-sm font-medium text-white">
+                    <Mail size={15} className="text-amber-400" />
+                    <span>support@edulama.in</span>
+                  </div>
+                  <p className="mt-1.5 text-xs text-zinc-400">
+                    Full refund or free batch transfer if a session is rescheduled or you face a
+                    verified joining issue.
+                  </p>
+                </div>
+              </div>
+
+              <div className="space-y-3 lg:col-span-7">
                 {HOME_FAQS.map((item, idx) => {
                   const isOpen = openFaq === idx;
                   return (
-                    <div key={item.q} className="faq-item">
+                    <div
+                      key={item.q}
+                      className="rounded-2xl border border-white/[0.08] bg-white/[0.02] transition hover:border-white/15"
+                    >
                       <button
                         type="button"
-                        className="faq-question"
                         aria-expanded={isOpen}
                         onClick={() => setOpenFaq(isOpen ? -1 : idx)}
+                        className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left text-sm font-semibold text-white"
                       >
                         <span>{item.q}</span>
                         <ChevronDown
-                          size={18}
-                          style={{
-                            flexShrink: 0,
-                            transform: isOpen ? 'rotate(180deg)' : 'rotate(0deg)',
-                            transition: 'transform 0.2s ease',
-                          }}
+                          size={17}
+                          className={`shrink-0 text-zinc-400 transition-transform duration-200 ${
+                            isOpen ? 'rotate-180 text-amber-400' : ''
+                          }`}
                         />
                       </button>
-                      {isOpen && <div className="faq-answer">{item.a}</div>}
+                      {isOpen && (
+                        <div className="border-t border-white/[0.06] px-6 py-4 text-sm leading-relaxed text-zinc-400">
+                          {item.a}
+                        </div>
+                      )}
                     </div>
                   );
                 })}
@@ -662,42 +422,72 @@ export default function EduLamaHome() {
           </div>
         </section>
 
-        {/* 7. Final CTA Banner (Dark Section) */}
-        <section className="section theme-dark">
-          <div className="container">
-            <div className="final-cta-box">
-              <div className="kicker" style={{ justifyContent: 'center' }}>
-                <span className="kicker-line" />
-                START TODAY
-              </div>
-              <h2 className="section-title" style={{ margin: '16px auto 0' }}>
-                Ready to See How AI Freelancing Works Live?
-              </h2>
-              <p className="positioning-quote">
-                Reserve your seat in the upcoming 90-minute live workshop for just ₹9 + GST.
-              </p>
-              <div style={{ marginTop: '28px' }}>
-                <Link href="/bsiai-workshop" className="btn-primary">
-                  Register for ₹9 Live Workshop
-                  <ArrowRight size={17} />
-                </Link>
-              </div>
+        {/* 7. Final Flagship CTA */}
+        <section className="relative overflow-hidden border-t border-white/[0.08] bg-[#07080a] py-20 sm:py-28">
+          <div
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-72 opacity-25 blur-[120px]"
+            style={{
+              background:
+                'radial-gradient(circle at 50% 100%, rgba(245,158,11,0.5) 0%, transparent 70%)',
+            }}
+          />
+          <div className="relative mx-auto max-w-4xl px-6 text-center">
+            <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/25 bg-amber-500/10 px-3.5 py-1 font-mono text-[11px] uppercase tracking-widest text-amber-300">
+              <Sparkles size={12} />
+              <span>UPCOMING LIVE SESSION</span>
+            </div>
+            <h2 className="mt-5 font-display text-3xl font-bold tracking-tight text-white sm:text-5xl">
+              See Practical AI Execution Live.
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-base text-zinc-400">
+              Join the 90-minute Live Foundations Workshop for ₹9 + GST and watch a complete
+              client-ready AI workflow built from scratch.
+            </p>
+            <div className="mt-8">
+              <Link
+                href="/bsiai"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-zinc-950 shadow-lg transition hover:bg-zinc-200"
+              >
+                <span>Explore BSIAI Workshop · ₹9 + GST</span>
+                <ArrowRight size={16} />
+              </Link>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="footer">
-        <div className="container footer-inner">
+      {/* Flagship Multi-Column Footer */}
+      <footer className="border-t border-white/[0.08] bg-[#050608] py-12">
+        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-8 px-6 md:flex-row md:items-center">
           <div>
-            <strong style={{ color: '#ffffff' }}>EDULAMA</strong> · Practical AI Skills &amp;
-            Freelancing Education
+            <div className="flex items-center gap-2">
+              <Compass size={16} className="text-amber-400" />
+              <span className="font-display text-base font-bold tracking-tight text-white">
+                edu<span className="text-amber-400">LAMA</span>
+              </span>
+            </div>
+            <p className="mt-2 text-xs text-zinc-500">
+              Applied AI Skills, Automation &amp; Freelancing Education.
+            </p>
           </div>
-          <div style={{ display: 'flex', gap: '20px', flexWrap: 'wrap' }}>
-            <Link href="/bsiai-workshop" style={{ color: '#3b82f6', fontWeight: 600 }}>
-              ₹9 AI Workshop
+
+          <div className="flex flex-wrap items-center gap-6 text-xs text-zinc-400">
+            <a href="#workflows" className="hover:text-white">
+              Workflows
+            </a>
+            <a href="#curriculum" className="hover:text-white">
+              Curriculum
+            </a>
+            <a href="#programs" className="hover:text-white">
+              Programs
+            </a>
+            <Link href="/bsiai" className="font-semibold text-amber-400 hover:text-amber-300">
+              BSIAI Live Workshop
             </Link>
-            <span>support@edulama.in</span>
+            <Link href="/checkout" className="hover:text-white">
+              Checkout
+            </Link>
+            <span className="text-zinc-500">support@edulama.in</span>
           </div>
         </div>
       </footer>

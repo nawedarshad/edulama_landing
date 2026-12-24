@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
-import EduLamaLanding from '../../components/EduLamaLanding';
+import BsiaiWorkshopLanding from '../../components/BsiaiWorkshopLanding';
 
 export const metadata: Metadata = {
-  title: 'EduLama — Earn Money Using AI & Freelancing Workshop | ₹9 Registration',
+  title: 'EduLama — Build Your Side Income Using AI | Live Workshop',
   description:
-    'Join the 90-minute live AI Freelancing & Automation Workshop for ₹9 + GST. Learn practical AI tools, build client-ready deliverables, and explore side-income opportunities.',
+    'Learn how to use AI to build digital products, work faster, and explore freelancing. Live 90-minute practical workshop for ₹9 + GST.',
 };
 
 export default function BsiaiWorkshopPage() {
-  return <EduLamaLanding />;
+  return <BsiaiWorkshopLanding />;
 }

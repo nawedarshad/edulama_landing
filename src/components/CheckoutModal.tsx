@@ -11,9 +11,15 @@ interface CheckoutModalProps {
   isOpen: boolean;
   onClose: () => void;
   variantKey: HeadlineVariantId;
+  price?: number;
 }
 
-export default function CheckoutModal({ isOpen, onClose, variantKey }: CheckoutModalProps) {
+export default function CheckoutModal({
+  isOpen,
+  onClose,
+  variantKey,
+  price = 9,
+}: CheckoutModalProps) {
   const [step, setStep] = useState<CheckoutStep>('details');
   const [fullName, setFullName] = useState('');
   const [mobile, setMobile] = useState('');
@@ -53,12 +59,12 @@ export default function CheckoutModal({ isOpen, onClose, variantKey }: CheckoutM
     }
     setError('');
     trackEvent('otp_verified', { variant: variantKey });
-    trackEvent('checkout_started', { amount: 9, currency: 'INR', variant: variantKey });
+    trackEvent('checkout_started', { amount: price, currency: 'INR', variant: variantKey });
     setStep('payment');
   };
 
   const handleDemoPayment = () => {
-    trackEvent('payment_success', { amount: 9, currency: 'INR', mode: 'demo', variant: variantKey });
+    trackEvent('payment_success', { amount: price, currency: 'INR', mode: 'demo', variant: variantKey });
     setStep('confirmed');
   };
 
@@ -158,7 +164,7 @@ export default function CheckoutModal({ isOpen, onClose, variantKey }: CheckoutM
             <div className="price-summary">
               <div className="price-row">
                 <span>Workshop registration</span>
-                <span>₹9.00</span>
+                <span>₹{price}.00</span>
               </div>
               <div className="price-row">
                 <span>Applicable GST</span>
@@ -166,7 +172,7 @@ export default function CheckoutModal({ isOpen, onClose, variantKey }: CheckoutM
               </div>
               <div className="price-row total">
                 <span>Final payable amount</span>
-                <span>₹9 + GST</span>
+                <span>₹{price} + GST</span>
               </div>
             </div>
 
