@@ -1,7 +1,14 @@
 import type { Metadata } from 'next';
 import type { ReactNode } from 'react';
-import { Inter, Newsreader, Red_Hat_Mono } from 'next/font/google';
+import { Inter, Newsreader, Plus_Jakarta_Sans, Red_Hat_Mono } from 'next/font/google';
 import './globals.css';
+
+const plusJakarta = Plus_Jakarta_Sans({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700', '800'],
+  variable: '--font-jakarta',
+  display: 'swap',
+});
 
 const inter = Inter({
   subsets: ['latin'],
@@ -35,7 +42,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`scroll-smooth ${inter.variable} ${newsreader.variable} ${redHatMono.variable}`}
+      className={`scroll-smooth ${plusJakarta.variable} ${inter.variable} ${newsreader.variable} ${redHatMono.variable}`}
     >
       <body className="bg-light-surface text-light-on-surface font-body antialiased overflow-x-hidden selection:bg-light-primary-container selection:text-light-on-primary-container">
         {children}

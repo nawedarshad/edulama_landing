@@ -60,7 +60,7 @@ export default function EduLamaLanding() {
             <strong style={{ color: '#ffffff' }}>EDULAMA</strong> · Practical AI Skills
             &amp; Side-Income Education
           </div>
-          <div>Support: support@edulama.in · All figures cited from original public reports.</div>
+          <div>Support: contact@edulama.com · All figures cited from original public reports.</div>
         </div>
       </footer>
 

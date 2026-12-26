@@ -122,7 +122,7 @@ export default function AudienceAndOfferSection({
                 </li>
                 <li>
                   <CheckCircle2 size={16} />
-                  <span>25-minute live practical deliverable demonstration</span>
+                  <span>Live practical deliverable demonstration</span>
                 </li>
                 <li>
                   <CheckCircle2 size={16} />

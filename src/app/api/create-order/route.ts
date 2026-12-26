@@ -1,10 +1,13 @@
+import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
 import Razorpay from 'razorpay';
 
+const WORKSHOP_PRICING: Record<string, { amountPaise: number; currency: string }> = {
+  bsiai: { amountPaise: 5782, currency: 'INR' }, // ₹49.00 + 18% GST (₹8.82)
+};
+
 interface CreateOrderBody {
-  amount?: number;
-  currency?: string;
-  receipt?: string;
+  workshopSlug?: string;
   notes?: Record<string, string>;
 }
 
@@ -26,16 +29,13 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'Invalid JSON request body.' }, { status: 400 });
   }
 
-  const amount = Math.round(Number(body.amount));
-  const currency = (body.currency || 'INR').toUpperCase();
-  const receipt = body.receipt || `rcpt_${Date.now()}`;
-
-  if (!Number.isFinite(amount) || amount < 100) {
-    return NextResponse.json(
-      { error: 'Amount must be at least 100 paise (₹1.00).' },
-      { status: 400 }
-    );
+  const slug = (body.workshopSlug || 'bsiai').trim().toLowerCase();
+  const pricing = WORKSHOP_PRICING[slug];
+  if (!pricing) {
+    return NextResponse.json({ error: `Unknown workshop: ${slug}` }, { status: 400 });
   }
+
+  const receipt = `edu_${slug}_${Date.now()}_${crypto.randomUUID().slice(0, 8)}`;
 
   try {
     const razorpay = new Razorpay({
@@ -44,10 +44,14 @@ export async function POST(request: Request) {
     });
 
     const order = await razorpay.orders.create({
-      amount,
-      currency,
+      amount: pricing.amountPaise,
+      currency: pricing.currency,
       receipt,
-      notes: body.notes,
+      notes: {
+        ...(body.notes || {}),
+        workshop_slug: slug,
+        server_amount_paise: String(pricing.amountPaise),
+      },
     });
 
     return NextResponse.json({

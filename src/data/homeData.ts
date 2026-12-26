@@ -37,7 +37,6 @@ export interface AppliedTrack {
 }
 
 export interface LearningTier {
-  tier: string;
   name: string;
   format: string;
   pricing: string;
@@ -264,15 +263,14 @@ export const APPLIED_TRACKS: AppliedTrack[] = [
 
 export const LEARNING_TIERS: LearningTier[] = [
   {
-    tier: '01 · ENTRY LAB',
     name: 'Live Foundations Workshop',
     format: '90-Minute Live Interactive Session',
-    pricing: '₹9 + GST',
+    pricing: '₹49',
     badge: 'OPEN FOR REGISTRATION',
     summary:
       'Experience EduLama’s live execution model firsthand. Watch a complete client deliverable built end-to-end and leave with a clear learning roadmap.',
     includes: [
-      '25-minute live client deliverable build on screen',
+      'Live client deliverable build on screen',
       'Claude, Make & Gamma workflow starter pack',
       'Freelance service packaging & outreach checklist',
       'Verifiable EduLama participation certificate',
@@ -280,42 +278,6 @@ export const LEARNING_TIERS: LearningTier[] = [
     ctaLabel: 'Reserve Live Lab Seat',
     href: '/bsiai',
     featured: true,
-  },
-  {
-    tier: '02 · APPLIED TRACK',
-    name: 'AI Workflow & Automation Mastery',
-    format: '4-Week Guided Execution',
-    pricing: 'Introduced in Live Lab',
-    badge: 'PRACTITIONER LEVEL',
-    summary:
-      'Deep-dive implementation across prompt architecture, no-code automations, and multi-tool business systems for working professionals.',
-    includes: [
-      '12+ production-ready workflow blueprints',
-      'Structured prompt engineering & QA playbooks',
-      'Weekly live office hours & teardown reviews',
-      'Lifetime access to updated tool modules',
-    ],
-    ctaLabel: 'Start via Live Lab',
-    href: '/bsiai',
-    featured: false,
-  },
-  {
-    tier: '03 · FELLOWSHIP',
-    name: 'Builder & Freelance Accelerator',
-    format: 'Multi-Week Cohort',
-    pricing: 'Application / Cohort',
-    badge: 'PORTFOLIO COHORT',
-    summary:
-      'For independent operators building a serious consulting or AI-service practice with peer reviews, live pitch critiques, and real client systems.',
-    includes: [
-      '3 graded portfolio projects with mentor feedback',
-      'Client proposal, pricing & retainer architecture',
-      'Direct peer community & accountability pods',
-      'Transparent syllabus—zero hype or income guarantees',
-    ],
-    ctaLabel: 'Preview in Live Lab',
-    href: '/bsiai',
-    featured: false,
   },
 ];
 
@@ -330,7 +292,7 @@ export const HOME_FAQS = [
   },
   {
     q: 'Where should a first-time learner begin?',
-    a: 'Start with the 90-minute Live Foundations Workshop (₹9 + applicable GST). It lets you evaluate our teaching quality live, see a real client deliverable built on screen, and decide your next step with zero pressure.',
+    a: 'Start with the 90-minute Live Foundations Workshop (₹49 + applicable GST). It lets you evaluate our teaching quality live, see a real client deliverable built on screen, and decide your next step with zero pressure.',
   },
   {
     q: 'Does EduLama guarantee jobs or freelance income?',

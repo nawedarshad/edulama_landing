@@ -48,7 +48,7 @@ export default function FaqAndFinalCta({ onReserveClick }: FaqAndFinalCtaProps) 
                 </p>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: 'var(--accent)' }}>
                   <Mail size={15} />
-                  <span>support@edulama.in</span>
+                  <span>contact@edulama.com</span>
                 </div>
               </div>
             </div>

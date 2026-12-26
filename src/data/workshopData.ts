@@ -316,6 +316,6 @@ export const FAQS: FaqItem[] = [
   },
   {
     q: 'What is the refund policy and how can I contact EduLama?',
-    a: 'If a live session is rescheduled or you face a verified technical issue joining the workshop, you are eligible for a full refund or free transfer to the next batch. For support, email support@edulama.in.',
+    a: 'If a live session is rescheduled or you face a verified technical issue joining the workshop, you are eligible for a full refund or free transfer to the next batch. For support, email contact@edulama.com.',
   },
 ];
